@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вакансия — Трамплин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <style>
+    .vacancy-layout { display:grid; grid-template-columns:1fr 340px; gap:28px; align-items:start; }
+    @media(max-width:900px){ .vacancy-layout{ grid-template-columns:1fr; } }
+
+    .vacancy-card  { background:var(--c-surface); border:1px solid var(--c-border-light); border-radius:var(--radius-lg); overflow:hidden; }
+    .vacancy-hero  { background:linear-gradient(135deg,rgba(108,99,255,.25) 0%,rgba(139,124,248,.15) 100%); border-bottom:1px solid rgba(123,116,255,.3); padding:36px 32px 28px; }
+    .vacancy-body  { padding:28px 32px; }
+
+    .vacancy-hero__top { display:flex; align-items:center; gap:16px; margin-bottom:20px; }
+    .vacancy-logo  { width:60px; height:60px; border-radius:14px; background:rgba(123,116,255,.15); border:1px solid rgba(123,116,255,.3);
+                     display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+                     font-weight:800; color:var(--c-text); flex-shrink:0; }
+    .vacancy-hero__company { font-size:1rem; color:var(--c-text-2); }
+    .vacancy-hero__title   { font-family:var(--font-display); font-size:1.35rem; font-weight:800; margin:0 0 14px; line-height:1.22; letter-spacing:-0.3px; color:var(--c-text); }
+
+    .meta-chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .meta-chip  { background:rgba(0,212,255,.08); border:1px solid rgba(0,212,255,.2); border-radius:20px; padding:4px 12px;
+                  font-size:.82rem; font-family:'JetBrains Mono',monospace; color:var(--c-text-2); display:flex; align-items:center; gap:5px; }
+
+    .section-block { margin-bottom:28px; }
+    .section-block h2 { font-size:1.05rem; font-weight:700; margin:0 0 12px;
+                        padding-bottom:8px; border-bottom:1px solid var(--c-border-light); color:var(--c-text); }
+    .section-block p, .section-block li { font-size:.9rem; line-height:1.7; color:var(--c-text-2); }
+    .section-block ul { padding-left:20px; margin:0; }
+    .section-block ul li { margin-bottom:4px; }
+
+    .tags-row { display:flex; flex-wrap:wrap; gap:7px; }
+
+    /* Sidebar card */
+    .sidebar-card { background:var(--c-surface); border:1px solid var(--c-border-light); border-radius:var(--radius-lg);
+                    padding:22px; margin-bottom:18px; }
+    .sidebar-card h3 { font-size:.95rem; font-weight:700; margin:0 0 14px; color:var(--c-text); font-family:'JetBrains Mono',monospace; }
+    .company-block  { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+    .company-block__logo { width:48px; height:48px; border-radius:10px; background:linear-gradient(135deg,rgba(108,99,255,.3),rgba(139,124,248,.2)); border:1px solid rgba(123,116,255,.3);
+                           color:var(--c-text); display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0; }
+    .company-block__name { font-weight:700; font-size:.95rem; }
+    .company-block__meta { font-size:.8rem; color:var(--c-text-3); }
+
+    .info-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:7px; }
+    .info-list li { display:flex; gap:8px; font-size:.85rem; }
+    .info-list li span:first-child { color:var(--c-text-3); flex-shrink:0; }
+
+    .apply-btn-group { display:flex; flex-direction:column; gap:8px; }
+
+    .related-card { display:flex; gap:10px; align-items:center; padding:10px 0;
+                    border-bottom:1px solid var(--c-border-light); cursor:pointer; transition:background .15s; }
+    .related-card:hover { background:rgba(0,212,255,.03); }
+    .related-card:last-child { border-bottom:none; }
+    .related-card__logo { width:36px; height:36px; border-radius:8px; background:linear-gradient(135deg,rgba(108,99,255,.25),rgba(0,212,170,.15)); border:1px solid rgba(0,212,255,.2);
+                          color:var(--c-text); font-weight:800; font-size:.8rem; display:flex; align-items:center;
+                          justify-content:center; flex-shrink:0; }
+    .related-card__title { font-size:.85rem; font-weight:600; margin-bottom:2px; }
+    .related-card__meta  { font-size:.75rem; color:var(--c-text-3); }
+
+    .breadcrumb { display:flex; align-items:center; gap:6px; font-size:.83rem; color:var(--c-text-3); margin-bottom:20px; }
+    .breadcrumb a { color:var(--c-primary); text-decoration:none; }
+    .breadcrumb a:hover { text-decoration:underline; }
+
+    .vacancy-header-inner { display:flex; align-items:center; justify-content:space-between; padding:0 24px; height:64px; }
+    .vacancy-header-actions { display:flex; gap:10px; }
+
+
+
+    .not-found { text-align:center; padding:80px 24px; }
+    .not-found__icon { font-size:4rem; margin-bottom:16px; }
+    .not-found h2 { font-size:1.4rem; font-weight:800; margin:0 0 10px; }
+    .not-found p { color:var(--c-text-3); }
+    .hidden { display:none !important; }
+
+    @media(max-width:768px){
+      .vacancy-header-inner { padding:0 16px; }
+      .vacancy-header-actions { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header__inner container vacancy-header-inner">
+    <a href="../index.html" class="logo"><span class="logo__icon"><svg width="22" height="22" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="30" cy="9" r="2.5"/><path d="M22 4C24 1 28 4 27 9 26 5 23 3 22 4Z"/><path d="M29 13C34 18 30 28 22 30 16 32 15 26 17 22 19 18 24 17 27 16 29 15.5 30 14 29 13Z"/><path d="M16 31C13 35 16 40 22 40 17 40 12 36 16 31Z"/><path d="M5 42Q24 36 43 42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M7 45Q24 39 41 45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="logo__text">Трамплин</span></a>
+    <div class="vacancy-header-actions">
+      <button onclick="openModal('modalAuth')" class="btn btn--ghost">Войти</button>
+      <button onclick="openModal('modalRegister')" class="btn btn--primary">Регистрация</button>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main class="container" style="padding:32px 24px 60px;">
+
+  <!-- NOT FOUND STATE -->
+  <div id="notFound" class="not-found hidden">
+    <div class="not-found__icon"><svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="22" cy="22" r="13" stroke="currentColor" stroke-width="2.5"/><line x1="31.5" y1="31.5" x2="44" y2="44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+    <h2>Вакансия не найдена</h2>
+    <p>Возможно, она была удалена или ссылка устарела.</p>
+    <a href="../index.html" class="btn btn--primary" style="margin-top:20px;">На главную</a>
+  </div>
+
+  <!-- VACANCY CONTENT -->
+  <div id="vacancyContent">
+    <!-- breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Главная</a>
+      <span>/</span>
+      <a href="../index.html#mapSection">Карта</a>
+      <span>/</span>
+      <span id="breadType">Вакансия</span>
+      <span>/</span>
+      <span id="breadTitle" style="color:var(--c-text-1);font-weight:500;"></span>
+    </div>
+
+    <div class="vacancy-layout">
+      <!-- LEFT COLUMN -->
+      <div>
+        <div class="vacancy-card">
+          <!-- Hero -->
+          <div class="vacancy-hero">
+            <div class="vacancy-hero__top">
+              <div class="vacancy-logo" id="vLogo"></div>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="vacancy-hero__company" id="vCompany"></span>
+                  <span id="vVerifiedBadge" class="hidden" title="Верифицированная компания"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--c-accent);vertical-align:middle" aria-hidden="true"><path d="M8 1.5L2 4V8.5C2 12 4.8 14.8 8 15.8C11.2 14.8 14 12 14 8.5V4L8 1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.5 8L7.2 9.8L10.5 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+                <div style="font-size:.78rem;opacity:.75;margin-top:2px;" id="vCity"></div>
+              </div>
+            </div>
+            <h1 class="vacancy-hero__title" id="vTitle"></h1>
+            <div class="meta-chips" id="vMeta"></div>
+          </div>
+
+          <!-- Body -->
+          <div class="vacancy-body">
+
+            <!-- Salary -->
+            <div id="vSalaryBlock" class="section-block" style="margin-bottom:20px;">
+              <div style="font-size:1.4rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--c-accent);" id="vSalaryText"></div>
+            </div>
+
+            <!-- Full description -->
+            <div class="section-block">
+              <h2>О позиции</h2>
+              <p id="vDesc"></p>
+            </div>
+
+            <!-- Required skills -->
+            <div class="section-block" id="vRequiredBlock">
+              <h2>Требования</h2>
+              <ul id="vRequired"></ul>
+            </div>
+
+            <!-- Preferred skills -->
+            <div class="section-block" id="vPreferredBlock">
+              <h2>Будет плюсом</h2>
+              <ul id="vPreferred"></ul>
+            </div>
+
+            <!-- Offer -->
+            <div class="section-block" id="vOfferBlock">
+              <h2>Мы предлагаем</h2>
+              <ul id="vOffer"></ul>
+            </div>
+
+            <!-- Tags -->
+            <div class="section-block">
+              <h2>Навыки и технологии</h2>
+              <div class="tags-row" id="vTags"></div>
+            </div>
+
+            <!-- Extra info -->
+            <div class="section-block" id="vExtraBlock">
+              <h2>Дополнительная информация</h2>
+              <ul class="info-list" id="vExtra"></ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <div>
+        <!-- Apply card -->
+        <div class="sidebar-card">
+          <h3>Откликнуться</h3>
+          <div class="apply-btn-group">
+            <button class="btn btn--primary" id="applyBtn" onclick="applyToVacancy()">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-right:5px;vertical-align:middle"><path d="M12.5 1.5L1 5.5L6 7.5L8 12.5L12.5 1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><line x1="6" y1="7.5" x2="12.5" y2="1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Откликнуться
+            </button>
+            <button class="btn btn--ghost" id="favBtn" onclick="toggleFav()">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-right:5px;vertical-align:middle"><path d="M7 12C7 12 1.5 8 1.5 4.5C1.5 2.8 2.8 1.5 4.5 1.5C5.5 1.5 6.4 2 7 2.8C7.6 2 8.5 1.5 9.5 1.5C11.2 1.5 12.5 2.8 12.5 4.5C12.5 8 7 12 7 12Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>В избранное
+            </button>
+            <button class="btn btn--ghost" onclick="shareVacancy()">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-right:5px;vertical-align:middle"><path d="M6 5H4C2.3 5 1 6.3 1 8C1 9.7 2.3 11 4 11H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M8 9H10C11.7 9 13 7.7 13 6C13 4.3 11.7 3 10 3H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="5" y1="7" x2="9" y2="7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Поделиться
+            </button>
+          </div>
+          <div style="margin-top:14px;font-size:.8rem;color:var(--c-text-3);" id="applyMeta"></div>
+        </div>
+
+        <!-- Company card -->
+        <div class="sidebar-card">
+          <h3>O компании</h3>
+          <div class="company-block">
+            <div class="company-block__logo" id="sCompanyLogo"></div>
+            <div>
+              <div class="company-block__name" id="sCompanyName"></div>
+              <div class="company-block__meta" id="sCompanyMeta"></div>
+            </div>
+          </div>
+          <ul class="info-list" id="sCompanyInfo"></ul>
+        </div>
+
+        <!-- Vacancy stats -->
+        <div class="sidebar-card">
+          <h3>Статистика</h3>
+          <ul class="info-list" id="vStats"></ul>
+        </div>
+
+        <!-- Related vacancies -->
+        <div class="sidebar-card" id="relatedCard">
+          <h3>Похожие вакансии</h3>
+          <div id="relatedList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- AUTH MODALS (stubs) -->
+<div class="modal-overlay" id="modalAuth">
+  <div class="modal" style="max-width:420px;">
+    <button class="modal__close" onclick="closeModal('modalAuth')">×</button>
+    <h2 style="margin:0 0 20px;font-size:1.3rem;">Войти в Трамплин</h2>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <input class="form-input" type="email" placeholder="Email" />
+      <input class="form-input" type="password" placeholder="Пароль" />
+      <button class="btn btn--primary" onclick="localStorage.setItem('tramplin_auth','1');closeModal('modalAuth');showToast('Добро пожаловать!','success')">Войти</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="modalRegister">
+  <div class="modal" style="max-width:420px;">
+    <button class="modal__close" onclick="closeModal('modalRegister')">×</button>
+    <h2 style="margin:0 0 20px;font-size:1.3rem;">Регистрация студента</h2>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <input class="form-input" type="text" placeholder="Имя и фамилия" />
+      <input class="form-input" type="email" placeholder="Email" />
+      <input class="form-input" type="password" placeholder="Пароль" />
+      <button class="btn btn--primary" onclick="localStorage.setItem('tramplin_auth','1');closeModal('modalRegister');showToast('Аккаунт создан!','success')">\u0417\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div class="scanlines-overlay"></div>
+<div class="scanline-beam"></div>
+<script src="../js/data.js"></script>
+<script src="../js/vacancy.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

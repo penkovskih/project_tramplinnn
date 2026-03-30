@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кабинет куратора — Трамплин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <style>
+    .mod-queue{display:flex;flex-direction:column;gap:14px;}
+    .mod-card{background:var(--c-surface);border:1px solid var(--c-border-glow);border-radius:var(--radius-lg);padding:20px 22px;display:flex;gap:16px;align-items:flex-start;}
+    .mod-card__content{flex:1;min-width:0;}
+    .mod-card__actions{display:flex;flex-direction:column;gap:8px;min-width:130px;align-items:flex-end;}
+    .mod-note{width:100%;border:1px solid var(--c-border-glow);border-radius:var(--radius-sm);padding:6px 10px;font-size:.82rem;font-family:'JetBrains Mono',monospace;resize:none;min-height:52px;background:var(--c-bg-2);color:var(--c-text-2);outline:none;}
+    .mod-note:focus{border-color:var(--c-accent);}
+    .tag-cat{background:var(--c-surface);border:1px solid var(--c-border-glow);border-radius:var(--radius-lg);padding:18px 20px;margin-bottom:12px;}
+    .tag-cat__header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+    .tag-cat__title{font-weight:700;font-size:.95rem;color:var(--c-text);}
+    .tag-pool{display:flex;flex-wrap:wrap;gap:7px;}
+    .tag-pool .tag-item{display:flex;align-items:center;gap:5px;background:rgba(123,116,255,.08);border:1px solid rgba(123,116,255,.2);border-radius:20px;padding:4px 10px 4px 12px;font-size:.82rem;font-family:'JetBrains Mono',monospace;color:var(--c-primary);}
+    .tag-item button{background:none;border:none;cursor:pointer;color:var(--c-text-3);font-size:.9rem;padding:0;line-height:1;transition:color .15s;}
+    .tag-item button:hover{color:var(--c-danger);}
+    .add-tag-row{display:flex;gap:8px;margin-top:10px;}
+    .add-tag-row input{flex:1;border:1px solid var(--c-border-glow);border-radius:var(--radius-sm);padding:6px 10px;font-size:.83rem;font-family:'JetBrains Mono',monospace;background:var(--c-bg-2);color:var(--c-text);outline:none;}
+    .add-tag-row input:focus{border-color:var(--c-accent);}
+    .users-table-wrap{overflow-x:auto;}
+    .company-logo-thumb{width:38px;height:38px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--c-primary),var(--c-accent));color:var(--c-text);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;flex-shrink:0;}
+    .status-select{border:1px solid var(--c-border-glow);border-radius:var(--radius-sm);padding:4px 8px;font-size:.8rem;font-family:'JetBrains Mono',monospace;cursor:pointer;background:var(--c-bg-2);color:var(--c-text-2);outline:none;}
+    .status-select:focus{border-color:var(--c-accent);}
+    /* SVG Action Buttons */
+    .action-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:5px 12px;border-radius:var(--radius-sm);border:1px solid;font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:700;cursor:pointer;transition:all .15s;background:transparent;}
+    .action-btn--approve{border-color:rgba(46,213,115,.35);color:#2ED573;}
+    .action-btn--approve:hover{background:rgba(46,213,115,.1);border-color:rgba(46,213,115,.6);box-shadow:0 0 10px rgba(46,213,115,.2);}
+    .action-btn--reject{border-color:rgba(255,94,115,.35);color:#FF5E73;}
+    .action-btn--reject:hover{background:rgba(255,94,115,.1);border-color:rgba(255,94,115,.6);box-shadow:0 0 10px rgba(255,94,115,.2);}
+    .action-btn--edit{border-color:rgba(0,212,255,.25);color:#00D4FF;}
+    .action-btn--edit:hover{background:rgba(0,212,255,.08);border-color:rgba(0,212,255,.5);box-shadow:0 0 10px rgba(0,212,255,.15);}
+    .icon-btn{background:none;border:1px solid transparent;cursor:pointer;padding:4px 6px;border-radius:var(--radius-sm);transition:all .15s;font-size:1.1rem;}
+    .icon-btn:hover{background:var(--c-bg-2);border-color:var(--c-border-glow);}
+    .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+    .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+    .filter-row input,.filter-row select{border:1px solid var(--c-border-glow);border-radius:var(--radius-sm);padding:7px 12px;font-size:.85rem;font-family:'JetBrains Mono',monospace;background:var(--c-bg-2);color:var(--c-text);outline:none;}
+    .filter-row input{flex:1;min-width:160px;}
+    .filter-row input:focus,.filter-row select:focus{border-color:var(--c-accent);}
+    .stat-mini{display:inline-flex;align-items:center;gap:4px;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--c-text-3);}
+    .stat-mini strong{color:var(--c-accent);font-size:.9rem;}
+
+    .hidden{display:none !important;}
+  </style>
+</head>
+<body>
+
+<!--  HEADER  -->
+<header class="header">
+  <div class="header__inner container">
+    <a href="../index.html" class="logo"><span class="logo__icon"><svg width="22" height="22" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="30" cy="9" r="2.5"/><path d="M22 4C24 1 28 4 27 9 26 5 23 3 22 4Z"/><path d="M29 13C34 18 30 28 22 30 16 32 15 26 17 22 19 18 24 17 27 16 29 15.5 30 14 29 13Z"/><path d="M16 31C13 35 16 40 22 40 17 40 12 36 16 31Z"/><path d="M5 42Q24 36 43 42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M7 45Q24 39 41 45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="logo__text">Трамплин</span></a>
+    <div class="header__actions">
+      <span class="badge badge--admin" style="font-size:.8rem;font-family:'JetBrains Mono',monospace;">Куратор</span>
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--c-primary);color:var(--c-text);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;font-family:'JetBrains Mono',monospace;border:2px solid rgba(123,116,255,.4);">КА</div>
+      <button type="button" onclick="logout()" class="btn btn--ghost" style="padding:6px 14px;font-size:.84rem;">Выйти</button>
+    </div>
+    <button class="dashboard-sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Открыть меню">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!--  LAYOUT  -->
+<div class="dashboard-layout container">
+
+  <!--  SIDEBAR  -->
+  <aside class="sidebar">
+    <div class="sidebar__user">
+      <div class="sidebar__avatar">КА</div>
+      <div>
+        <div class="sidebar__name">Кирилл Андреев</div>
+        <div class="sidebar__role">Куратор платформы</div>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="javascript:void(0)" class="sidebar__link active" onclick="showTab('moderation',this)">
+        <span class="s-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="2" width="12" height="13" rx="1.5" stroke="currentColor" stroke-width="1.3"/><line x1="5" y1="7" x2="11" y2="7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="5" y1="10" x2="9" y2="10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="5" y1="4.5" x2="11" y2="4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span> Модерация вакансий
+        <span class="badge badge--new" id="modBadge" style="margin-left:auto;font-size:.7rem;">3</span>
+      </a>
+      <a href="javascript:void(0)" class="sidebar__link" onclick="showTab('companies',this)">
+        <span class="s-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="1.5" width="12" height="13" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="4.5" y="4" width="2.5" height="2.5" rx=".3" stroke="currentColor" stroke-width="1.1"/><rect x="9" y="4" width="2.5" height="2.5" rx=".3" stroke="currentColor" stroke-width="1.1"/><rect x="4.5" y="8" width="2.5" height="2.5" rx=".3" stroke="currentColor" stroke-width="1.1"/><rect x="9" y="8" width="2.5" height="2.5" rx=".3" stroke="currentColor" stroke-width="1.1"/><path d="M6.5 14.5V12H9.5V14.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Компании
+      </a>
+      <a href="javascript:void(0)" class="sidebar__link" onclick="showTab('tags',this)">
+        <span class="s-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 2H14V7L8.5 12.5C7.7 13.3 6.3 13.3 5.5 12.5L3.5 10.5C2.7 9.7 2.7 8.3 3.5 7.5L9 2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="11.5" cy="4.5" r="1" fill="currentColor"/></svg></span> Теги
+      </a>
+      <a href="javascript:void(0)" class="sidebar__link" onclick="showTab('users',this)">
+        <span class="s-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="6" cy="5" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M1 14C1 11.24 3.24 9 6 9C8.76 9 11 11.24 11 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="11.5" cy="5" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M13 9C14.1 9.5 15 10.8 15 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span> Пользователи
+      </a>
+      <a href="javascript:void(0)" class="sidebar__link" onclick="showTab('stats',this)">
+        <span class="s-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="9" width="3.5" height="6" rx=".5" stroke="currentColor" stroke-width="1.3"/><rect x="6.25" y="5" width="3.5" height="10" rx=".5" stroke="currentColor" stroke-width="1.3"/><rect x="11.5" y="1" width="3.5" height="14" rx=".5" stroke="currentColor" stroke-width="1.3"/></svg></span> Статистика
+      </a>
+    </nav>
+  </aside>
+  <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <!--  MAIN CONTENT  -->
+  <main class="dashboard-main">
+
+    <!-- ——— MODERATION TAB ——— -->
+    <div id="tab-moderation" class="tab-content">
+      <div class="section-header">
+        <div>
+          <h1 style="font-size:1.5rem;font-weight:800;margin:0 0 4px;">Модерация вакансий</h1>
+          <p style="color:var(--c-text-3);margin:0;font-size:.88rem;">Проверяйте и публикуйте новые объявления</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <span class="badge badge--pending" id="modPendingBadge">3 на проверке</span>
+        </div>
+      </div>
+
+      <!-- filters -->
+      <div class="filter-row">
+        <input type="text" placeholder="Поиск по названию..." oninput="filterModQueue(this.value)" />
+        <select onchange="filterModQueueByType(this.value)">
+          <option value="all">Все типы</option>
+          <option value="vacancy">Вакансии</option>
+          <option value="internship">Стажировки</option>
+          <option value="event">Мероприятия</option>
+        </select>
+      </div>
+
+      <div class="mod-queue" id="modQueue"><!-- rendered by JS --></div>
+    </div>
+
+    <!-- ——— COMPANIES TAB ——— -->
+    <div id="tab-companies" class="tab-content hidden">
+      <div class="section-header">
+        <div>
+          <h1 style="font-size:1.5rem;font-weight:800;margin:0 0 4px;">Компании</h1>
+          <p style="color:var(--c-text-3);margin:0;font-size:.88rem;">Верификация и управление компаниями</p>
+        </div>
+      </div>
+      <div class="filter-row">
+        <input type="text" placeholder="Поиск по названию..." oninput="filterCompanies(this.value)" />
+        <select onchange="filterCompaniesByStatus(this.value)">
+          <option value="all">Все статусы</option>
+          <option value="pending">На проверке</option>
+          <option value="verified">Верифицированы</option>
+          <option value="rejected">Отклонены</option>
+        </select>
+      </div>
+      <div class="mod-queue" id="companiesQueue"><!-- rendered by JS --></div>
+    </div>
+
+    <!-- ——— TAGS TAB ——— -->
+    <div id="tab-tags" class="tab-content hidden">
+      <div class="section-header">
+        <div>
+          <h1 style="font-size:1.5rem;font-weight:800;margin:0 0 4px;">Системные теги</h1>
+          <p style="color:var(--c-text-3);margin:0;font-size:.88rem;">Управление категориями навыков</p>
+        </div>
+      </div>
+      <div id="tagCategories"><!-- rendered by JS --></div>
+    </div>
+
+    <!-- ——— USERS TAB ——— -->
+    <div id="tab-users" class="tab-content hidden">
+      <div class="section-header">
+        <div>
+          <h1 style="font-size:1.5rem;font-weight:800;margin:0 0 4px;">Пользователи</h1>
+          <p style="color:var(--c-text-3);margin:0;font-size:.88rem;">Управление аккаунтами и правами</p>
+        </div>
+      </div>
+      <div class="filter-row">
+        <input type="text" placeholder="Поиск..." oninput="filterUsers(this.value)" />
+        <select onchange="filterUsersByRole(this.value)">
+          <option value="all">Все роли</option>
+          <option value="student">Студенты</option>
+          <option value="employer">Работодатели</option>
+          <option value="curator">Кураторы</option>
+        </select>
+        <select onchange="filterUsersByStatus(this.value)">
+          <option value="all">Все статусы</option>
+          <option value="active">Активен</option>
+          <option value="blocked">Заблокирован</option>
+        </select>
+      </div>
+      <div class="users-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Пользователь</th>
+              <th>Роль</th>
+              <th>Email</th>
+              <th>Статус</th>
+              <th>Регистрация</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="usersTable"><!-- rendered by JS --></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ——— STATS TAB ——— -->
+    <div id="tab-stats" class="tab-content hidden">
+      <h1 style="font-size:1.5rem;font-weight:800;margin-bottom:20px;">Статистика платформы</h1>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card__value">1 240</div>
+          <div class="stat-card__label">Студентов</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__value">87</div>
+          <div class="stat-card__label">Компаний</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__value">342</div>
+          <div class="stat-card__label">Вакансий</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__value">5 870</div>
+          <div class="stat-card__label">Откликов</div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:20px;">
+        <h3 style="margin:0 0 14px;font-size:1rem;">Популярные теги (ТОП-10)</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          ${['Python','JavaScript','SQL','Git','Docker','React','Machine Learning','Java','TypeScript','Linux']
+            .map((t,i) => `<span class="tag tag--tech">${t} <strong>${500-i*40}</strong></span>`).join('')}
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- Edit User Modal -->
+<div class="modal-overlay" id="modalEditUser" onclick="if(event.target===event.currentTarget)closeModal('modalEditUser')">
+  <div class="modal" style="max-width:560px;">
+    <button type="button" class="modal__close" onclick="closeModal('modalEditUser')"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>
+    <div id="editUserContent"></div>
+  </div>
+</div>
+
+<!-- Edit Vacancy Modal -->
+<div class="modal-overlay" id="modalEditVacancy" onclick="if(event.target===event.currentTarget)closeModal('modalEditVacancy')">
+  <div class="modal" style="max-width:600px;">
+    <button type="button" class="modal__close" onclick="closeModal('modalEditVacancy')"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>
+    <div id="editVacancyContent"></div>
+  </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/curator.js"></script>
+<div class="scanlines-overlay"></div>
+<div class="scanline-beam"></div>
+</body>
+</html>

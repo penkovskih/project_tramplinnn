@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Трамплин — Экосистема для первой работы в IT</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    window.YANDEX_MAPS_API_KEY = 'b378177f-efed-4da6-93f9-309c3f204845';
+    window.YANDEX_MAPS_LANG = 'ru_RU';
+  </script>
+</head>
+<body>
+
+<header class="header">
+  <div class="header__inner container">
+    <a href="index.html" class="logo">
+      <svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0">
+        <circle cx="30" cy="9" r="2.5"/>
+        <path d="M22 4C24 1 28 4 27 9 26 5 23 3 22 4Z"/>
+        <path d="M29 13C34 18 30 28 22 30 16 32 15 26 17 22 19 18 24 17 27 16 29 15.5 30 14 29 13Z"/>
+        <path d="M16 31C13 35 16 40 22 40 17 40 12 36 16 31Z"/>
+        <path d="M5 42Q24 36 43 42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M7 45Q24 39 41 45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="logo__text">Трамплин</span>
+    </a>
+
+    <nav class="nav">
+      <a href="javascript:void(0)" class="nav__link nav__link--active">Карта возможностей</a>
+      <a href="javascript:void(0)" class="nav__link">Мероприятия</a>
+      <a href="javascript:void(0)" class="nav__link">Компании</a>
+      <a href="javascript:void(0)" class="nav__link">Блог</a>
+    </nav>
+
+    <div class="header__actions">
+      <button class="btn btn--ghost" id="btnLogin" onclick="openModal('modalAuth')">Войти</button>
+      <a href="pages/register.html" class="btn btn--primary">Зарегистрироваться</a>
+    </div>
+
+    <button class="burger" id="burgerBtn" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Для студентов IT-специальностей
+      </div>
+      <div class="sys-label">[SYS]: TRAMPLIN_PLATFORM_v2.0 — ACTIVE</div>
+      <h1 class="hero__title glitch-text" data-text="Найди свою первую работу в IT">Найди свою<br><span class="gradient-text">первую работу</span><br>в IT</h1>
+      <p class="hero__desc">Стажировки, джуниор-вакансии и хакатоны от проверенных компаний. Нетворкинг с единомышленниками. Всё в одном месте.</p>
+      <div class="hero__cta">
+        <button class="btn btn--primary btn--lg" onclick="scrollToMap()">Смотреть на карте</button>
+        <a href="pages/register.html" class="btn btn--outline btn--lg">Создать профиль</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__num mono">1 240+</span><span class="stat__label">Вакансий</span></div>
+        <div class="stat"><span class="stat__num mono">340+</span><span class="stat__label">Компаний</span></div>
+        <div class="stat"><span class="stat__num mono">8 600+</span><span class="stat__label">Студентов</span></div>
+      </div>
+    </div>
+    <div class="hero__visual">
+            <div class="node-grid">
+        <svg viewBox="0 0 480 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+                    <line x1="80" y1="80" x2="220" y2="160" stroke="rgba(0,212,255,0.18)" stroke-width="1"/>
+          <line x1="220" y1="160" x2="380" y2="100" stroke="rgba(123,116,255,0.18)" stroke-width="1"/>
+          <line x1="220" y1="160" x2="300" y2="300" stroke="rgba(0,212,255,0.15)" stroke-width="1"/>
+          <line x1="80" y1="80" x2="140" y2="240" stroke="rgba(123,116,255,0.12)" stroke-width="1"/>
+          <line x1="140" y1="240" x2="300" y2="300" stroke="rgba(0,212,255,0.15)" stroke-width="1"/>
+          <line x1="380" y1="100" x2="420" y2="250" stroke="rgba(123,116,255,0.15)" stroke-width="1"/>
+          <line x1="420" y1="250" x2="300" y2="300" stroke="rgba(0,212,255,0.12)" stroke-width="1"/>
+          <line x1="140" y1="240" x2="220" y2="160" stroke="rgba(255,208,106,0.12)" stroke-width="1"/>
+          <line x1="60" y1="340" x2="140" y2="240" stroke="rgba(0,212,255,0.1)" stroke-width="1"/>
+          <line x1="60" y1="340" x2="300" y2="300" stroke="rgba(123,116,255,0.1)" stroke-width="1"/>
+                    <circle cx="80" cy="80" r="5" fill="rgba(0,212,255,0.7)"/>
+          <circle cx="80" cy="80" r="10" fill="rgba(0,212,255,0.12)"/>
+          <circle cx="220" cy="160" r="7" fill="rgba(123,116,255,0.8)"/>
+          <circle cx="220" cy="160" r="14" fill="rgba(123,116,255,0.12)"/>
+          <circle cx="380" cy="100" r="5" fill="rgba(0,212,255,0.6)"/>
+          <circle cx="380" cy="100" r="10" fill="rgba(0,212,255,0.1)"/>
+          <circle cx="300" cy="300" r="6" fill="rgba(255,208,106,0.7)"/>
+          <circle cx="300" cy="300" r="12" fill="rgba(255,208,106,0.1)"/>
+          <circle cx="140" cy="240" r="4" fill="rgba(0,212,255,0.55)"/>
+          <circle cx="420" cy="250" r="4" fill="rgba(123,116,255,0.55)"/>
+          <circle cx="60" cy="340" r="3" fill="rgba(0,212,255,0.45)"/>
+        </svg>
+
+        <div class="floating-card fc1">
+          <div class="fc__icon fc__icon--cyan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <div>
+            <div class="fc__title">Python Developer</div>
+            <div class="fc__sub">Яндекс · Стажировка</div>
+          </div>
+        </div>
+        <div class="floating-card fc2">
+          <div class="fc__icon fc__icon--purple">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div>
+            <div class="fc__title">Frontend Intern</div>
+            <div class="fc__sub">VK · Удалённо</div>
+          </div>
+        </div>
+        <div class="floating-card fc3">
+          <div class="fc__icon fc__icon--gold">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <div class="fc__title">Хакатон 2026</div>
+            <div class="fc__sub">Сбер · 24–26 апр</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section" id="mapSection">
+  <div class="map-section__header container">
+    <div>
+      <div class="sys-label">[SYS]: OPPORTUNITY_FEED — LIVE</div>
+      <h2 class="section-title glitch-text" data-text="Карта возможностей">Карта возможностей</h2>
+    </div>
+    <div class="map-section__actions">
+      <button class="filter-toggle" type="button" onclick="toggleFilterPanel()" aria-label="Открыть фильтры">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        Фильтры
+      </button>
+      <div class="view-toggle">
+        <button class="view-btn view-btn--active" id="btnMapView" onclick="switchView('map')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
+          Карта
+        </button>
+        <button class="view-btn" id="btnListView" onclick="switchView('list')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Список
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-layout container">
+
+        <aside class="filter-panel" id="filterPanel">
+      <div class="filter-panel__header">
+        <h3 class="filter-panel__title">Фильтры</h3>
+        <div class="filter-panel__header-actions">
+          <button class="filter-reset" id="btnResetFilters" onclick="resetFilters()">Сбросить</button>
+          <button class="filter-panel__close" type="button" onclick="toggleFilterPanel(false)" aria-label="Закрыть фильтры">
+            <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
+          </button>
+        </div>
+      </div>
+
+            <div class="filter-group">
+        <label class="filter-label">Поиск</label>
+        <input type="text" id="searchInput" class="filter-input" placeholder="Название, компания..." oninput="applyFilters()" />
+      </div>
+
+            <div class="filter-group">
+        <label class="filter-label">Тип</label>
+        <div class="chip-group" id="typeFilter">
+          <button class="chip chip--active" data-value="all" onclick="toggleChip(this, 'type')">Все</button>
+          <button class="chip" data-value="vacancy" onclick="toggleChip(this, 'type')">Вакансия</button>
+          <button class="chip" data-value="internship" onclick="toggleChip(this, 'type')">Стажировка</button>
+          <button class="chip" data-value="event" onclick="toggleChip(this, 'type')">Мероприятие</button>
+        </div>
+      </div>
+
+            <div class="filter-group">
+        <label class="filter-label">Грейд</label>
+        <div class="chip-group" id="gradeFilter">
+          <button class="chip chip--active" data-value="all" onclick="toggleChip(this, 'grade')">Все</button>
+          <button class="chip" data-value="intern" onclick="toggleChip(this, 'grade')">Intern</button>
+          <button class="chip" data-value="junior" onclick="toggleChip(this, 'grade')">Junior</button>
+          <button class="chip" data-value="middle" onclick="toggleChip(this, 'grade')">Middle</button>
+        </div>
+      </div>
+
+            <div class="filter-group">
+        <label class="filter-label">Формат работы</label>
+        <div class="chip-group" id="formatFilter">
+          <button class="chip chip--active" data-value="all" onclick="toggleChip(this, 'format')">Все</button>
+          <button class="chip" data-value="office" onclick="toggleChip(this, 'format')">Офис</button>
+          <button class="chip" data-value="remote" onclick="toggleChip(this, 'format')">Удалённо</button>
+          <button class="chip" data-value="hybrid" onclick="toggleChip(this, 'format')">Гибрид</button>
+        </div>
+      </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Уровень зарплаты</label>
+              <div class="chip-group" id="salaryLevelFilter">
+                <button class="chip chip--active" data-value="all" onclick="toggleChip(this, 'salaryLevel')">Все</button>
+                <button class="chip" data-value="low" onclick="toggleChip(this, 'salaryLevel')">до 80k</button>
+                <button class="chip" data-value="mid" onclick="toggleChip(this, 'salaryLevel')">80k–140k</button>
+                <button class="chip" data-value="high" onclick="toggleChip(this, 'salaryLevel')">140k+</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+        <label class="filter-label">Технологии / Стек</label>
+        <div class="stack-search-wrap">
+          <input type="text" id="stackSearch" class="filter-input" placeholder="Python, React, Git..." oninput="filterStackTags()" />
+        </div>
+        <div class="tag-list" id="stackTagList">
+                  </div>
+      </div>
+
+            <div class="filter-group">
+        <label class="filter-label">Город</label>
+        <select class="filter-select" id="cityFilter" onchange="applyFilters()">
+          <option value="all">Все города</option>
+          <option value="moscow">Москва</option>
+          <option value="spb">Санкт-Петербург</option>
+          <option value="kazan">Казань</option>
+          <option value="novosibirsk">Новосибирск</option>
+          <option value="yekaterinburg">Екатеринбург</option>
+          <option value="remote">Удалённо (весь РФ)</option>
+        </select>
+      </div>
+
+            <div class="filter-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="favOnly" class="toggle-input" onchange="applyFilters()" />
+          <span class="toggle-track"></span>
+          <span class="toggle-text">Только избранное</span>
+        </label>
+      </div>
+
+      <div class="filter-result-count">Найдено: <strong id="resultCount">0</strong> предложений</div>
+    </aside>
+    <div class="filter-panel-overlay" id="filterPanelOverlay"></div>
+
+        <div class="map-content">
+            <div id="map" class="map-container"></div>
+
+            <div id="listView" class="list-view hidden">
+        <div class="list-grid" id="listGrid">
+                  </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-section">
+  <div class="container">
+    <div class="sys-label" style="justify-content:center">[SYS]: ONBOARDING_PROTOCOL</div>
+    <h2 class="section-title text-center glitch-text" data-text="Как это работает">Как это работает</h2>
+    <p class="section-subtitle text-center">Три шага до первой работы в IT</p>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-card__num">01</div>
+        <div class="how-card__icon how-card__icon--purple">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3 class="how-card__title">Создай профиль</h3>
+        <p class="how-card__desc">Укажи вуз, навыки, загрузи портфолио и подключи GitHub. Твой профиль — твоё резюме.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-card__num">02</div>
+        <div class="how-card__icon how-card__icon--cyan">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        </div>
+        <h3 class="how-card__title">Найди на карте</h3>
+        <p class="how-card__desc">Используй интерактивную карту и фильтры по технологиям, формату и грейду.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-card__num">03</div>
+        <div class="how-card__icon how-card__icon--gold">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </div>
+        <h3 class="how-card__title">Откликнись</h3>
+        <p class="how-card__desc">Отправь отклик одним кликом. Работодатель получит твой профиль с портфолио.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="companies-section">
+  <div class="container">
+    <div class="sys-label" style="justify-content:center">[SYS]: VERIFIED_EMPLOYERS</div>
+    <h2 class="section-title text-center">Работодатели на платформе</h2>
+    <div class="companies-logos">
+      <div class="company-logo">Яндекс</div>
+      <div class="company-logo">VK</div>
+      <div class="company-logo">Сбер</div>
+      <div class="company-logo">Тинькофф</div>
+      <div class="company-logo">1С</div>
+      <div class="company-logo">Kaspersky</div>
+      <div class="company-logo">Ozon</div>
+      <div class="company-logo">Авито</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-card__text">
+        <h2>Готов сделать первый шаг?</h2>
+        <p>Регистрируйся и открой доступ ко всем возможностям платформы</p>
+      </div>
+      <div class="cta-card__actions">
+        <a href="pages/register.html" class="btn btn--primary btn--lg">Я студент — ищу работу</a>
+        <a href="pages/register.html" class="btn btn--outline btn--lg">Я компания — ищу таланты</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="logo logo--dark">
+          <svg width="22" height="22" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;opacity:0.85">
+            <circle cx="30" cy="9" r="2.5"/>
+            <path d="M22 4C24 1 28 4 27 9 26 5 23 3 22 4Z"/>
+            <path d="M29 13C34 18 30 28 22 30 16 32 15 26 17 22 19 18 24 17 27 16 29 15.5 30 14 29 13Z"/>
+            <path d="M16 31C13 35 16 40 22 40 17 40 12 36 16 31Z"/>
+            <path d="M5 42Q24 36 43 42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M7 45Q24 39 41 45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="logo__text">Трамплин</span>
+        </a>
+        <p class="footer__tagline">Экосистема для первой работы студентов IT-специальностей</p>
+      </div>
+      <div class="footer__col">
+        <h4>Соискателям</h4>
+        <a href="pages/seeker-dashboard.html">Личный кабинет</a>
+        <a href="javascript:void(0)">Вакансии</a>
+        <a href="javascript:void(0)">Стажировки</a>
+        <a href="javascript:void(0)">Мероприятия</a>
+      </div>
+      <div class="footer__col">
+        <h4>Работодателям</h4>
+        <a href="pages/employer-dashboard.html">Кабинет работодателя</a>
+        <a href="javascript:void(0)">Разместить вакансию</a>
+        <a href="javascript:void(0)">Тарифы</a>
+        <a href="javascript:void(0)">Верификация</a>
+      </div>
+      <div class="footer__col">
+        <h4>Платформа</h4>
+        <a href="javascript:void(0)">О проекте</a>
+        <a href="javascript:void(0)">Блог</a>
+        <a href="javascript:void(0)">Условия</a>
+        <a href="javascript:void(0)">Конфиденциальность</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Трамплин. Все права защищены.</span>
+      <span>Made with love for IT students</span>
+    </div>
+  </div>
+</footer>
+
+<div class="map-popup-card" id="mapPopupCard">
+  <button class="map-popup-card__close" onclick="closeMapPopup()"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>
+  <div class="mpc__header">
+    <img class="mpc__logo" id="mpcLogo" src="" alt="logo" />
+    <div>
+      <div class="mpc__type" id="mpcType"></div>
+      <h3 class="mpc__title" id="mpcTitle"></h3>
+      <div class="mpc__company" id="mpcCompany"></div>
+    </div>
+    <button class="mpc__fav" id="mpcFavBtn" onclick="toggleFavFromPopup()" title="В избранное">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+  </div>
+  <div class="mpc__tags" id="mpcTags"></div>
+  <div class="mpc__meta">
+    <span class="mpc__meta-item" id="mpcFormat"></span>
+    <span class="mpc__meta-item" id="mpcGrade"></span>
+    <span class="mpc__meta-item" id="mpcSalary"></span>
+  </div>
+  <p class="mpc__desc" id="mpcDesc"></p>
+  <div class="mpc__footer">
+    <span class="mpc__deadline" id="mpcDeadline"></span>
+    <div class="mpc__actions">
+      <button class="btn btn--ghost btn--sm" onclick="openVacancyCard(currentPopupId)">Подробнее</button>
+      <button class="btn btn--primary btn--sm" onclick="applyToVacancy(currentPopupId)">Откликнуться</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalAuth" onclick="closeModalOutside(event, 'modalAuth')">
+  <div class="modal">
+    <button class="modal__close" onclick="closeModal('modalAuth')"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>
+    <div class="modal__header">
+      <h2>Войти в Трамплин</h2>
+      <p>Введите ваши данные</p>
+    </div>
+    <form class="modal__form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" class="form-input" placeholder="you@example.com" required />
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" class="form-input" placeholder="••••••••" required />
+      </div>
+      <div class="form-row form-row--between">
+        <label class="checkbox-label">
+          <input type="checkbox" /> Запомнить меня
+        </label>
+        <a href="javascript:void(0)" class="link">Забыл пароль?</a>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Войти</button>
+    </form>
+    <div class="modal__divider"><span>или войти через</span></div>
+    <div class="modal__socials">
+      <button class="btn btn--social">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Google
+      </button>
+      <button class="btn btn--social">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12c0-5.523-4.477-10-10-10z"/></svg>
+        GitHub
+      </button>
+    </div>
+    <p class="modal__footer-text">Нет аккаунта? <a href="javascript:void(0)" class="link" onclick="switchModal('modalAuth','modalRegister')">Зарегистрируйтесь</a></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalRegister" onclick="closeModalOutside(event, 'modalRegister')">
+  <div class="modal">
+    <button class="modal__close" onclick="closeModal('modalRegister')"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>
+    <div class="modal__header">
+      <h2>Регистрация</h2>
+      <p>Студент / Соискатель</p>
+    </div>
+    <form class="modal__form" onsubmit="handleRegister(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Имя</label>
+          <input type="text" class="form-input" placeholder="Иван" required />
+        </div>
+        <div class="form-group">
+          <label>Фамилия</label>
+          <input type="text" class="form-input" placeholder="Иванов" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" class="form-input" placeholder="you@university.ru" required />
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" class="form-input" placeholder="Минимум 8 символов" required />
+      </div>
+      <div class="form-group">
+        <label>Вуз</label>
+        <input type="text" class="form-input" placeholder="МГТУ им. Баумана" />
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Создать аккаунт</button>
+    </form>
+    <p class="modal__footer-text">Есть аккаунт? <a href="javascript:void(0)" class="link" onclick="switchModal('modalRegister','modalAuth')">Войдите</a></p>
+    <p class="modal__footer-text">Вы работодатель? <a href="javascript:void(0)" class="link" onclick="switchModal('modalRegister','modalRegisterEmployer')">Регистрация компании →</a></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalRegisterEmployer" onclick="closeModalOutside(event, 'modalRegisterEmployer')">
+  <div class="modal">
+    <button class="modal__close" onclick="closeModal('modalRegisterEmployer')"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>
+    <div class="modal__header">
+      <h2>Регистрация компании</h2>
+      <p>Шаг 1 из 3 — Основная информация</p>
+    </div>
+    <div class="steps-bar">
+      <div class="step-dot step-dot--active">1</div>
+      <div class="step-line"></div>
+      <div class="step-dot">2</div>
+      <div class="step-line"></div>
+      <div class="step-dot">3</div>
+    </div>
+    <form class="modal__form" onsubmit="handleRegisterEmployer(event)">
+      <div class="form-group">
+        <label>Название компании</label>
+        <input type="text" class="form-input" placeholder="ООО «Технологии Будущего»" required />
+      </div>
+      <div class="form-group">
+        <label>ИНН</label>
+        <input type="text" class="form-input" placeholder="7712345678" maxlength="12" required />
+      </div>
+      <div class="form-group">
+        <label>Корпоративный email</label>
+        <input type="email" class="form-input" placeholder="hr@company.ru" required />
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" class="form-input" placeholder="Минимум 8 символов" required />
+      </div>
+      <div class="form-group">
+        <label>Сайт компании</label>
+        <input type="url" class="form-input" placeholder="https://company.ru" />
+      </div>
+      <div class="info-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:#ffb347;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>После регистрации ваша компания пройдёт верификацию администратором (1–2 рабочих дня). До подтверждения вакансии не будут видны студентам.</p>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Далее →</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="scanlines-overlay" aria-hidden="true"></div>
+<div class="scanline-beam" aria-hidden="true"></div>
+
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/app.js"></script>
+<script>
+  if (window.location.hash === '#login') {
+    window.addEventListener('DOMContentLoaded', () => openModal('modalAuth'));
+  }
+</script>
+</body>
+</html>

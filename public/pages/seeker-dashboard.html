@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Мой профиль — Трамплин</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    .tag{display:inline-flex;align-items:center;border-radius:20px;padding:3px 10px;font-size:.78rem;font-weight:600;font-family:'JetBrains Mono',monospace;}
+    .tag--tech{background:rgba(123,116,255,.12);color:#C4B5FD;border:1px solid rgba(123,116,255,.28);}
+    .chip-group{display:flex;flex-wrap:wrap;gap:8px;}
+    .chip{border:1px solid rgba(0,212,255,.2);background:rgba(0,212,255,.04);color:#C0C0C0;border-radius:20px;padding:5px 14px;font-size:.82rem;cursor:pointer;transition:all .15s;font-family:'JetBrains Mono',monospace;}
+    .chip:hover{border-color:rgba(0,212,255,.5);color:#00D4FF;background:rgba(0,212,255,.08);}
+    .chip--active{background:var(--c-primary);color:#F5F5F5;border-color:var(--c-primary);box-shadow:0 0 12px rgba(123,116,255,.4);}
+    .chip--stack{font-size:.78rem;padding:4px 10px;}
+
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header__inner container">
+    <a href="../index.html" class="logo"><span class="logo__icon"><svg width="22" height="22" viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="30" cy="9" r="2.5"/><path d="M22 4C24 1 28 4 27 9 26 5 23 3 22 4Z"/><path d="M29 13C34 18 30 28 22 30 16 32 15 26 17 22 19 18 24 17 27 16 29 15.5 30 14 29 13Z"/><path d="M16 31C13 35 16 40 22 40 17 40 12 36 16 31Z"/><path d="M5 42Q24 36 43 42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M7 45Q24 39 41 45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="logo__text">Трамплин</span></a>
+    <nav class="nav">
+      <a href="../index.html" class="nav__link">Карта возможностей</a>
+      <a href="javascript:void(0)" class="nav__link" style="cursor:default;opacity:.5;" title="Скоро">Мероприятия</a>
+    </nav>
+    <div class="header__actions">
+      <a href="seeker-dashboard.html" class="header-avatar" title="Алексей Иванов" style="width:36px;height:36px;border-radius:50%;background:var(--c-primary);color:var(--c-text);display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:0.8rem;border:2px solid rgba(123,116,255,.4);text-decoration:none;">АИ</a>
+    </div>
+    <button class="dashboard-sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Открыть меню">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="dashboard-layout container">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <span class="sidebar__section-label">Профиль</span>
+    <a href="javascript:void(0)" class="sidebar__link active" onclick="showTab('profile',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Мой профиль
+    </a>
+    <a href="javascript:void(0)" class="sidebar__link" onclick="showTab('portfolio',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      Портфолио
+    </a>
+    <a href="javascript:void(0)" class="sidebar__link" onclick="showTab('contacts',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Контакты
+      <span class="sidebar__badge">3</span>
+    </a>
+
+    <span class="sidebar__section-label">Вакансии</span>
+    <a href="javascript:void(0)" class="sidebar__link" onclick="showTab('applications',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Мои отклики
+    </a>
+    <a href="javascript:void(0)" class="sidebar__link" onclick="showTab('favourites',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Избранное
+    </a>
+    <a href="javascript:void(0)" class="sidebar__link" onclick="showTab('reports',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="7" y1="17" x2="7" y2="13"/><line x1="12" y1="17" x2="12" y2="9"/><line x1="17" y1="17" x2="17" y2="5"/></svg>
+      Отчётность
+    </a>
+
+    <span class="sidebar__section-label">Настройки</span>
+    <a href="javascript:void(0)" class="sidebar__link" onclick="showTab('privacy',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Приватность
+    </a>
+    <a href="javascript:void(0)" class="sidebar__link" onclick="showTab('settings',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Настройки
+    </a>
+
+    <div class="sidebar__divider"></div>
+    <div class="sidebar__user">
+      <div class="sidebar__avatar">АИ</div>
+      <div class="sidebar__user-info">
+        <div class="sidebar__user-name">Алексей Иванов</div>
+        <div class="sidebar__user-role">Студент · Junior</div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-main">
+
+    <!-- ===== TAB: PROFILE ===== -->
+    <div id="tab-profile" class="tab-content">
+      <div class="page-header">
+        <div class="page-header__top">
+          <div>
+            <h1 class="page-title">Мой профиль</h1>
+            <p class="page-subtitle">Заполните профиль — он станет вашим резюме для работодателей</p>
+          </div>
+          <button type="button" class="btn btn--primary" onclick="saveProfile()">Сохранить</button>
+        </div>
+      </div>
+
+      <!-- Profile completeness -->
+      <div class="panel" style="margin-bottom:24px;">
+        <div class="panel__header">
+          <span class="panel__title">Заполненность профиля</span>
+          <span style="font-size:.9rem;color:var(--c-primary);font-weight:700;">75%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-bar__fill" style="width:75%"></div></div>
+        <p style="font-size:.82rem;color:var(--c-text-3);margin-top:8px;">Добавьте GitHub и загрузите проект в портфолио, чтобы повысить видимость профиля</p>
+      </div>
+
+      <div class="dashboard-grid dashboard-grid--2">
+
+        <!-- LEFT: Basic info -->
+        <div>
+          <div class="panel">
+            <div class="panel__header"><h3 class="panel__title">Основное</h3></div>
+            <form id="profileForm" style="display:flex;flex-direction:column;gap:16px;">
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:8px;">
+                <div id="avatarPreview" style="width:72px;height:72px;border-radius:50%;background:var(--c-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.5rem;flex-shrink:0;cursor:pointer;" onclick="document.getElementById('avatarInput').click()">АИ</div>
+                <div>
+                  <input type="file" id="avatarInput" class="file-input" accept="image/*" onchange="previewAvatar(this)"/>
+                  <button type="button" class="btn btn--ghost btn--sm" onclick="document.getElementById('avatarInput').click()">Загрузить фото</button>
+                  <p style="font-size:.78rem;color:var(--c-text-3);margin-top:4px;">JPG, PNG до 5 МБ</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Имя</label>
+                  <input type="text" class="form-input" id="firstName" value="Алексей"/>
+                </div>
+                <div class="form-group">
+                  <label>Фамилия</label>
+                  <input type="text" class="form-input" id="lastName" value="Иванов"/>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" class="form-input" id="email" value="alexey@student.ru"/>
+              </div>
+              <div class="form-group">
+                <label>Телефон</label>
+                <input type="tel" class="form-input" id="phone" placeholder="+7 (___) ___-__-__"/>
+              </div>
+              <div class="form-group">
+                <label>Город</label>
+                <select class="filter-select" id="city">
+                  <option value="moscow" selected>Москва</option>
+                  <option value="spb">Санкт-Петербург</option>
+                  <option value="kazan">Казань</option>
+                  <option value="novosibirsk">Новосибирск</option>
+                  <option value="remote">Удалённо</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>О себе</label>
+                <textarea class="form-input" id="bio" rows="4" placeholder="Расскажите о себе, своих целях и интересах...">Студент 4 курса МГТУ им. Баумана, направление ИКН. Увлекаюсь веб-разработкой, активно изучаю React и Node.js. Ищу стажировку или первое рабочее место в сфере Frontend/Fullstack разработки.</textarea>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- RIGHT: Education + Links + Skills -->
+        <div style="display:flex;flex-direction:column;gap:24px;">
+
+          <!-- Education -->
+          <div class="panel">
+            <div class="panel__header"><h3 class="panel__title">Образование</h3></div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="form-group">
+                <label>Вуз</label>
+                <input type="text" class="form-input" id="university" value="МГТУ им. Н.Э. Баумана"/>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Направление</label>
+                  <input type="text" class="form-input" id="major" value="Информатика и КН"/>
+                </div>
+                <div class="form-group">
+                  <label>Год окончания</label>
+                  <select class="filter-select" id="gradYear">
+                    <option>2026</option><option>2027</option><option>2028</option><option>2025</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Степень</label>
+                <select class="filter-select" id="degree">
+                  <option value="bachelor" selected>Бакалавриат</option>
+                  <option value="master">Магистратура</option>
+                  <option value="specialist">Специалитет</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="panel">
+            <div class="panel__header"><h3 class="panel__title">Ссылки</h3></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="form-group">
+                <label>GitHub</label>
+                <input type="url" class="form-input" id="github" placeholder="https://github.com/username" value="https://github.com/alexey-ivanov"/>
+              </div>
+              <div class="form-group">
+                <label>GitVerse</label>
+                <input type="url" class="form-input" id="gitverse" placeholder="https://gitverse.ru/username"/>
+              </div>
+              <div class="form-group">
+                <label>LinkedIn / HH.ru</label>
+                <input type="url" class="form-input" id="linkedin" placeholder="https://linkedin.com/in/username"/>
+              </div>
+              <div class="form-group">
+                <label>Telegram</label>
+                <input type="text" class="form-input" id="telegram" placeholder="@username" value="@alexey_dev"/>
+              </div>
+              <div class="form-group">
+                <label>Сайт / портфолио</label>
+                <input type="url" class="form-input" id="website" placeholder="https://alexey.dev"/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="panel" style="margin-top:24px;">
+        <div class="panel__header">
+          <h3 class="panel__title">Навыки</h3>
+          <button type="button" class="btn btn--ghost btn--sm" onclick="openAddSkillModal()">+ Добавить</button>
+        </div>
+        <div class="skills-list" id="skillsList">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Interests -->
+      <div class="panel" style="margin-top:24px;">
+        <div class="panel__header"><h3 class="panel__title">Интересы и направления</h3></div>
+        <p style="font-size:.85rem;color:var(--c-text-3);margin-bottom:14px;">Выберите направления — это поможет в нетворкинге с единомышленниками</p>
+        <div class="interests-grid" id="interestsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Grade & Job preferences -->
+      <div class="panel" style="margin-top:24px;">
+        <div class="panel__header"><h3 class="panel__title">Предпочтения по работе</h3></div>
+        <div class="dashboard-grid dashboard-grid--3 dashboard-grid--tight">
+          <div class="form-group">
+            <label>Грейд</label>
+            <select class="filter-select" id="prefGrade">
+              <option value="intern">Intern</option>
+              <option value="junior" selected>Junior</option>
+              <option value="middle">Middle</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Формат</label>
+            <select class="filter-select" id="prefFormat">
+              <option value="any" selected>Любой</option>
+              <option value="remote">Удалённо</option>
+              <option value="hybrid">Гибрид</option>
+              <option value="office">Офис</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Желаемая зарплата</label>
+            <input type="number" class="form-input" id="prefSalary" placeholder="90000" value="90000"/>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:16px;">
+          <label>Открыт к предложениям</label>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+            <label class="toggle-label">
+              <input type="checkbox" class="toggle-input" id="openToWork" checked/>
+              <span class="toggle-track"></span>
+              <span class="toggle-text">Ищу работу/стажировку</span>
+            </label>
+            <label class="toggle-label" style="margin-left:20px;">
+              <input type="checkbox" class="toggle-input" id="openToHackathons" checked/>
+              <span class="toggle-track"></span>
+              <span class="toggle-text">Участвую в хакатонах</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: PORTFOLIO ===== -->
+    <div id="tab-portfolio" class="tab-content hidden">
+      <div class="page-header">
+        <div class="page-header__top">
+          <div><h1 class="page-title">Портфолио</h1><p class="page-subtitle">Добавьте проекты, которые расскажут о ваших навыках лучше любого резюме</p></div>
+          <button type="button" class="btn btn--primary" onclick="openAddProjectModal()">+ Добавить проект</button>
+        </div>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- ===== TAB: CONTACTS ===== -->
+    <div id="tab-contacts" class="tab-content hidden">
+      <div class="page-header">
+        <div class="page-header__top">
+          <div><h1 class="page-title">Контакты</h1><p class="page-subtitle">Нетворкинг с единомышленниками — будущими коллегами и партнёрами</p></div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="ctab-contacts" onclick="switchContactTab('contacts')">Мои контакты <span class="tab-count">8</span></button>
+        <button type="button" class="tab-btn" id="ctab-requests" onclick="switchContactTab('requests')">Заявки <span class="tab-count">3</span></button>
+        <button type="button" class="tab-btn" id="ctab-suggest" onclick="switchContactTab('suggest')">Рекомендации <span class="tab-count">12</span></button>
+      </div>
+
+      <div id="ctab-contacts-content">
+        <div class="cards-grid" id="contactsList">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div id="ctab-requests-content" class="hidden">
+        <div style="display:flex;flex-direction:column;gap:12px;" id="requestsList">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div id="ctab-suggest-content" class="hidden">
+        <p style="font-size:.85rem;color:var(--c-text-3);margin-bottom:16px;">Рекомендуем на основе общих навыков и вуза</p>
+        <div class="cards-grid" id="suggestList">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: APPLICATIONS ===== -->
+    <div id="tab-applications" class="tab-content hidden">
+      <div class="page-header">
+        <div class="page-header__top">
+          <div><h1 class="page-title">Мои отклики</h1><p class="page-subtitle">Отслеживайте статус ваших заявок</p></div>
+        </div>
+      </div>
+
+      <div class="stats-row stats-row--4">
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--cyan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="stat-card__label">Всего откликов</div><div class="stat-card__value">12</div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--gold"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"/><polyline points="8,4 8,8 10.5,10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-card__label">На рассмотрении</div><div class="stat-card__value">5</div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--green"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8L7.2 9.8L10.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-card__label">Приглашения</div><div class="stat-card__value">3</div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--purple"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><line x1="5.5" y1="5.5" x2="10.5" y2="10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="10.5" y1="5.5" x2="5.5" y2="10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="stat-card__label">Отказы</div><div class="stat-card__value">4</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__header">
+          <h3 class="panel__title">Все отклики</h3>
+          <div style="display:flex;gap:8px;">
+            <select class="filter-select" style="width:auto;" id="appStatusFilter" onchange="filterApplications()">
+              <option value="all">Все статусы</option>
+              <option value="pending">На рассмотрении</option>
+              <option value="invited">Приглашение</option>
+              <option value="rejected">Отказ</option>
+              <option value="reserve">Резерв</option>
+            </select>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Вакансия</th>
+              <th>Компания</th>
+              <th>Дата отклика</th>
+              <th>Статус</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="applicationsTable">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== TAB: FAVOURITES ===== -->
+    <div id="tab-favourites" class="tab-content hidden">
+      <div class="page-header">
+        <div class="page-header__top">
+          <div><h1 class="page-title">Избранное</h1><p class="page-subtitle">Сохранённые вакансии и мероприятия</p></div>
+        </div>
+      </div>
+      <div class="list-grid" id="favouritesGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- ===== TAB: REPORTS ===== -->
+    <div id="tab-reports" class="tab-content hidden">
+      <div class="page-header">
+        <div class="page-header__top">
+          <div><h1 class="page-title">Отчётность</h1><p class="page-subtitle">Аналитика вашей активности на платформе</p></div>
+        </div>
+      </div>
+
+      <div class="stats-row stats-row--4">
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--cyan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="stat-card__label">Всего откликов</div>
+          <div class="stat-card__value" id="rptTotalApps">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--green"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8L7.2 9.8L10.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stat-card__label">Приглашения</div>
+          <div class="stat-card__value" id="rptInvited">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--gold"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"/><polyline points="8,4 8,8 10.5,10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stat-card__label">На рассмотрении</div>
+          <div class="stat-card__value" id="rptPending">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="stat-card__label">Контактов</div>
+          <div class="stat-card__value" id="rptContacts">0</div>
+        </div>
+      </div>
+
+      <!-- Status breakdown -->
+      <div class="dashboard-grid dashboard-grid--2">
+        <div class="panel">
+          <div class="panel__header"><h3 class="panel__title">Статусы откликов</h3></div>
+          <div id="rptStatusBars" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+        <div class="panel">
+          <div class="panel__header"><h3 class="panel__title">Конверсия откликов</h3></div>
+          <div id="rptConversion" style="display:flex;flex-direction:column;gap:14px;"></div>
+        </div>
+      </div>
+
+      <!-- Skills & Activity -->
+      <div class="dashboard-grid dashboard-grid--2" style="margin-top:24px;">
+        <div class="panel">
+          <div class="panel__header"><h3 class="panel__title">Ваши навыки</h3></div>
+          <div id="rptSkills" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          <p style="font-size:.82rem;color:var(--c-text-3);margin-top:12px;" id="rptSkillsHint"></p>
+        </div>
+        <div class="panel">
+          <div class="panel__header"><h3 class="panel__title">Активность</h3></div>
+          <div id="rptActivity" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+
+      <!-- Applications history -->
+      <div class="panel" style="margin-top:24px;">
+        <div class="panel__header"><h3 class="panel__title">История откликов</h3></div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Вакансия</th><th>Компания</th><th>Дата</th><th>Статус</th></tr>
+          </thead>
+          <tbody id="rptHistoryTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== TAB: PRIVACY ===== -->
+    <div id="tab-privacy" class="tab-content hidden">
+      <div class="page-header">
+        <div class="page-header__top">
+          <div><h1 class="page-title">Приватность</h1><p class="page-subtitle">Управляйте видимостью вашего профиля</p></div>
+          <button type="button" class="btn btn--primary" onclick="savePrivacy()">Сохранить</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__header"><h3 class="panel__title">Видимость профиля</h3></div>
+
+        <div class="privacy-setting">
+          <div class="privacy-setting__info">
+            <div class="privacy-setting__title">Профиль виден работодателям</div>
+            <div class="privacy-setting__desc">Верифицированные компании смогут найти ваш профиль при поиске кандидатов</div>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" class="toggle-input" id="visEmployers" checked/>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="privacy-setting">
+          <div class="privacy-setting__info">
+            <div class="privacy-setting__title">Профиль для нетворкинга</div>
+            <div class="privacy-setting__desc">Другие студенты платформы смогут находить вас по навыкам и вузу, отправлять запросы в контакты</div>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" class="toggle-input" id="visNetworking" checked/>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="privacy-setting">
+          <div class="privacy-setting__info">
+            <div class="privacy-setting__title">Показывать email</div>
+            <div class="privacy-setting__desc">Email будет виден только работодателям после принятия отклика</div>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" class="toggle-input" id="showEmail"/>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="privacy-setting">
+          <div class="privacy-setting__info">
+            <div class="privacy-setting__title">Показывать телефон</div>
+            <div class="privacy-setting__desc">Номер телефона виден только при принятом отклике</div>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" class="toggle-input" id="showPhone"/>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="privacy-setting">
+          <div class="privacy-setting__info">
+            <div class="privacy-setting__title">Открытый статус поиска работы</div>
+            <div class="privacy-setting__desc">Значок «Открыт к предложениям» будет отображаться в вашем профиле публично</div>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" class="toggle-input" id="showOpenStatus" checked/>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:24px;">
+        <div class="panel__header"><h3 class="panel__title">Опасная зона</h3></div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <button type="button" class="btn btn--ghost" onclick="confirmDeactivate()">Деактивировать аккаунт</button>
+          <button type="button" class="btn btn--danger" onclick="confirmDelete()">Удалить аккаунт</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: SETTINGS ===== -->
+    <div id="tab-settings" class="tab-content hidden">
+      <div class="page-header">
+        <div class="page-header__top">
+          <div><h1 class="page-title">Настройки</h1></div>
+          <button type="button" class="btn btn--primary" onclick="saveSettings()">Сохранить</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel__header"><h3 class="panel__title">Уведомления</h3></div>
+        <div class="privacy-setting">
+          <div class="privacy-setting__info">
+            <div class="privacy-setting__title">Email-уведомления</div>
+            <div class="privacy-setting__desc">Получать уведомления на почту о новых вакансиях, статусах откликов</div>
+          </div>
+          <label class="toggle-label"><input type="checkbox" class="toggle-input" checked/><span class="toggle-track"></span></label>
+        </div>
+        <div class="privacy-setting">
+          <div class="privacy-setting__info">
+            <div class="privacy-setting__title">Уведомления о новых вакансиях по вашему стеку</div>
+          </div>
+          <label class="toggle-label"><input type="checkbox" class="toggle-input" checked/><span class="toggle-track"></span></label>
+        </div>
+        <div class="privacy-setting">
+          <div class="privacy-setting__info">
+            <div class="privacy-setting__title">Еженедельный дайджест</div>
+          </div>
+          <label class="toggle-label"><input type="checkbox" class="toggle-input"/><span class="toggle-track"></span></label>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:24px;">
+        <div class="panel__header"><h3 class="panel__title">Безопасность</h3></div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="form-group">
+            <label>Текущий пароль</label>
+            <input type="password" class="form-input" placeholder="••••••••"/>
+          </div>
+          <div class="form-group">
+            <label>Новый пароль</label>
+            <input type="password" class="form-input" placeholder="Минимум 8 символов"/>
+          </div>
+          <div class="form-group">
+            <label>Повторите новый пароль</label>
+            <input type="password" class="form-input" placeholder="••••••••"/>
+          </div>
+          <button type="button" class="btn btn--primary" style="align-self:flex-start;" onclick="changePassword()">Сменить пароль</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Add Skill Modal -->
+<div class="modal-overlay" id="modalAddSkill" onclick="closeModalOutside(event,'modalAddSkill')">
+  <div class="modal">
+    <button type="button" class="modal__close" onclick="closeModal('modalAddSkill')"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>
+    <div class="modal__header"><h2>Добавить навык</h2></div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div>
+        <input type="text" class="filter-input" id="skillSearchInput" placeholder="Поиск навыка..." oninput="searchSkillModal()"/>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;max-height:260px;overflow-y:auto;" id="skillModalList">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/seeker.js"></script>
+
+<div class="scanlines-overlay" aria-hidden="true"></div>
+<div class="scanline-beam" aria-hidden="true"></div>
+</body>
+</html>
